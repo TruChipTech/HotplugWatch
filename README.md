@@ -7,13 +7,6 @@ This repository provides a single-purpose script, `hotplug-monitor.sh`, for the 
 Summary of tools used
 
 - `hotplug-monitor.sh`: the script that the kernel can invoke for hotplug events.
-- `flock`: used (when available) to lock the log file descriptor and serialize writes so concurrent invocations do not interleave lines.
-- `printf` / `env` / shell redirection: used to format the block and capture the sorted environment.
-
-Why this is useful
-
-- Provides a simple, human-readable record of each hotplug invocation (timestamp, command, arguments, environment).
-- Prevents jumbled/mixed log lines from concurrent kernel invocations using file locking.
 
 Quick usage
 
@@ -44,7 +37,3 @@ Notes
 - Many modern systems use `udev`; if you see no log entries after device changes, your system may not use the kernel hotplug mechanism. Use `udevadm monitor` to inspect udev events instead.
 - To restore a previous handler, write its path back into `/proc/sys/kernel/hotplug`.
 
-If you'd like, I can add a minimal `udev` rule or `systemd` service to capture events more reliably — tell me which you'd prefer.
----
-
-If you want, I can also add a small systemd service file or a sample `udev` rule to capture events more reliably—would you like that?
