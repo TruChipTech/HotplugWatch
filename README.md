@@ -1,5 +1,7 @@
 HotplugWatch — Simple Summary
 
+Version: 1.0.0
+
 This repository provides a single-purpose script, `hotplug-monitor.sh`, for the HotplugWatch project. The script records kernel hotplug invocations into `/tmp/hotplug-monitor.log` as ordered blocks. It is useful for quick debugging when you need to capture the exact environment and arguments the kernel supplies to a user-space hotplug handler.
 
 Summary of tools used
